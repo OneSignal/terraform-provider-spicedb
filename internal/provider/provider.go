@@ -16,7 +16,9 @@ import (
 	"google.golang.org/grpc/credentials/insecure"
 )
 
-type spicedbProvider struct{}
+type spicedbProvider struct {
+	version string
+}
 
 type spicedbProviderModel struct {
 	Endpoint types.String `tfsdk:"endpoint"`
@@ -24,12 +26,15 @@ type spicedbProviderModel struct {
 	Insecure types.Bool   `tfsdk:"insecure"`
 }
 
-func New() provider.Provider {
-	return &spicedbProvider{}
+func New(version string) func() provider.Provider {
+	return func() provider.Provider {
+		return &spicedbProvider{version: version}
+	}
 }
 
 func (p *spicedbProvider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
 	resp.TypeName = "spicedb"
+	resp.Version = p.version
 }
 
 func (p *spicedbProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {

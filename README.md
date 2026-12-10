@@ -70,3 +70,17 @@ EOF
 export TF_CLI_CONFIG_FILE=$PWD/dev.tfrc
 terraform apply   # no terraform init needed with dev_overrides
 ```
+
+## Releasing
+
+Releases are published to the [Terraform Registry](https://registry.terraform.io)
+under `OneSignal/spicedb`. Pushing a `v*` tag triggers the release workflow,
+which builds all platforms with goreleaser, signs the checksums with the
+org's provider GPG key (`GPG_PRIVATE_KEY` / `PASSPHRASE` repo secrets, same
+key as terraform-provider-bitwarden), and creates a GitHub release that the
+registry ingests automatically.
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
