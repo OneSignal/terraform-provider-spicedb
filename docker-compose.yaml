@@ -1,0 +1,23 @@
+services:
+  spicedb:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./schema:/schema
+    stop_grace_period: 0s
+    environment:
+      SPICEDB_TOKEN: secret-grpc-preshared-key
+      SPICEDB_ADDRESS: spicedb:50051
+      SPICEDB_GRPC_PRESHARED_KEY: secret-grpc-preshared-key
+      ZED_KEYRING_PASSWORD: a-secret-password
+    ports:
+      - "50051:50051"
+      - "8443:8443"
+    command: "--datastore-engine memory --datastore-tx-overlap-strategy=insecure"
+    healthcheck:
+      test: ["CMD", "sh", "-c", "curl -s http://localhost:8443/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 5s

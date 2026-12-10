@@ -1,0 +1,4 @@
+# The image only needs the entrypoint; the schema is volume-mounted by
+# docker-compose.
+*
+!docker/rootfs
