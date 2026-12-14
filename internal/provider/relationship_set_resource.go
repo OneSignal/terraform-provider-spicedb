@@ -250,7 +250,9 @@ func (r *relationshipSetResource) readSubjects(ctx context.Context, m *relations
 		return nil, err
 	}
 
-	var subjects []string
+	// Never nil: types.SetValueFrom turns a nil slice into a null set, which
+	// perpetually diffs against an empty subjects list in config.
+	subjects := []string{}
 	for {
 		result, err := stream.Recv()
 		if err == io.EOF {
